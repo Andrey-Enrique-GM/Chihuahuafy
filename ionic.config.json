@@ -1,0 +1,7 @@
+{
+  "name": "Chihuahuafy",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
