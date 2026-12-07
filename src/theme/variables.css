@@ -1,2 +1,21 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/* Tema Oscuro Chihuahuafy */
+:root {
+  --ion-color-primary: #e53131;
+  --ion-color-primary-rgb: 229, 49, 49;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ca2b2b;
+  --ion-color-primary-tint: #e84646;
+
+  --ion-background-color: #121212;
+  --ion-background-color-rgb: 18, 18, 18;
+
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+
+  --ion-item-background: #181818;
+  --ion-toolbar-background: #121212;
+  --ion-tab-bar-background: #090909;
+  --ion-tab-bar-color: #8e8e8e;
+  --ion-tab-bar-color-selected: #e53131;
+}
