@@ -28,7 +28,7 @@ interface PlayerContextProps {
   duracionTotal: number;
   aleatorio: boolean;
   reproducirCancion: (cancion: CancionLocal, listaContexto?: CancionLocal[]) => void;
-  alternarPlayPause: () => void;
+  alternarPlayPause: (listaPorDefecto?: CancionLocal[]) => void;
   siguienteCancion: () => void;
   anteriorCancion: () => void;
   buscarTiempo: (segundos: number) => void;
@@ -191,9 +191,18 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
 
-  const alternarPlayPause = () => {
+  const alternarPlayPause = (listaPorDefecto?: CancionLocal[]) => {
     const audio = audioRef.current;
-    if (!audio || !cancionActual) return;
+    if (!audio) return;
+
+    // Si no hay ninguna canción cargada todavía, arranca con la lista actual
+    if (!cancionActual) {
+      const lista = listaPorDefecto && listaPorDefecto.length > 0 ? listaPorDefecto : canciones;
+      if (lista.length === 0) return;
+      const indiceInicial = aleatorio ? Math.floor(Math.random() * lista.length) : 0;
+      reproducirCancion(lista[indiceInicial], lista);
+      return;
+    }
 
     if (estaReproduciendo) {
       audio.pause();
