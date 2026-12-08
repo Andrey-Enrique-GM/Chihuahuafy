@@ -29,6 +29,7 @@ import {
 } from 'ionicons/icons';
 import { usePlayer } from '../context/PlayerContext';
 import { CancionLocal } from '../models/audio.types';
+import { ControlesLista } from '../components/ControlesLista';
 
 
 const Tab1: React.FC = () => {
@@ -135,19 +136,7 @@ const Tab1: React.FC = () => {
             </div>
 
             {canciones.length > 0 && (
-              <IonButton
-                onClick={reproducirAleatorioTotal}
-                shape="round"
-                style={{
-                  '--background': '#e53131',
-                  '--background-activated': '#ca2b2b',
-                  '--color': '#ffffff',
-                  fontWeight: 600,
-                } as React.CSSProperties}
-              >
-                <IonIcon slot="start" icon={shuffle} />
-                Aleatorio
-              </IonButton>
+              <ControlesLista listaCanciones={canciones} />
             )}
           </div>
         </div>
@@ -443,27 +432,99 @@ const Tab1: React.FC = () => {
         </IonModal>
 
 
-        {/* ACTION SHEET: Elegir a qué playlist agregar la canción */}
-        <IonActionSheet
+        {/* BOTTOM SHEET: Elegir a qué playlist agregar la canción */}
+        <IonModal
           isOpen={!!cancionParaPlaylist}
           onDidDismiss={() => setCancionParaPlaylist(null)}
-          header={`Agregar "${cancionParaPlaylist?.titulo}" a:`}
-          buttons={[
-            ...playlists.map((pl) => ({
-              text: pl.nombre,
-              handler: () => {
-                if (cancionParaPlaylist) {
-                  agregarAPlaylist(pl.id, cancionParaPlaylist.id);
-                  setMensajeToast(`Agregada a "${pl.nombre}"`);
-                }
-              },
-            })),
-            {
-              text: 'Cancelar',
-              role: 'cancel',
-            },
-          ]}
-        />
+          initialBreakpoint={0.45}
+          breakpoints={[0, 0.45, 0.75]}
+          style={{ '--background': '#1a1a1a' } as React.CSSProperties}
+        >
+          <div style={{ padding: '16px', backgroundColor: '#1a1a1a', height: '100%' }}>
+            {/* Encabezado con el boton de cerrar */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                paddingBottom: '12px',
+                borderBottom: '1px solid #2c2c2c',
+              }}
+            >
+              <button
+                onClick={() => setCancionParaPlaylist(null)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: '4px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                <IonIcon icon={close} style={{ fontSize: '24px', color: '#e53131' }} />
+              </button>
+
+              <span
+                style={{
+                  color: '#ffffff',
+                  fontWeight: 700,
+                  fontSize: '15px',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                Agregar "{cancionParaPlaylist?.titulo}" a:
+              </span>
+            </div>
+
+            {/* Lista de playlists disponibles */}
+            <IonList lines="none" style={{ background: 'transparent', marginTop: '8px' }}>
+              {playlists.map((pl) => (
+                <IonItem
+                  key={pl.id}
+                  button
+                  onClick={async () => {
+                    if (cancionParaPlaylist) {
+                      await agregarAPlaylist(pl.id, cancionParaPlaylist.id);
+                      setMensajeToast(`Agregada a "${pl.nombre}"`);
+                      setCancionParaPlaylist(null);
+                    }
+                  }}
+                  style={
+                    {
+                      '--background': 'transparent',
+                      '--padding-start': '4px',
+                      marginBottom: '4px',
+                    } as React.CSSProperties
+                  }
+                >
+                  <div
+                    slot="start"
+                    style={{
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '6px',
+                      backgroundColor: pl.esFavoritos ? '#e53131' : '#2a2a2a',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginRight: '12px',
+                    }}
+                  >
+                    <IonIcon
+                      icon={pl.esFavoritos ? heart : musicalNotes}
+                      style={{ color: '#ffffff', fontSize: '18px' }}
+                    />
+                  </div>
+                  <IonLabel style={{ color: '#ffffff', fontWeight: 600 }}>{pl.nombre}</IonLabel>
+                </IonItem>
+              ))}
+            </IonList>
+          </div>
+        </IonModal>
 
 
         <IonToast

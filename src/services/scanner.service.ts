@@ -6,6 +6,12 @@ import { StorageService } from './storage.service';
 const EXTENSIONES_AUDIO = ['.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac'];
 
 
+// Genera un ID único basado en el nombre del archivo
+function generarIdEstable(nombreArchivo: string): string {
+  return `song-${btoa(encodeURIComponent(nombreArchivo)).replace(/[^a-zA-Z0-9]/g, '')}`;
+}
+
+
 // Función auxiliar para quitar la extensión (.mp3) y limpiar guiones bajos
 function limpiarNombreArchivo(nombreArchivo: string): string {
   const sinExtension = nombreArchivo.replace(/\.[^/.]+$/, '');
@@ -67,7 +73,7 @@ export const ScannerService = {
             } else {
               // Valores genéricos por defecto (editables luego por el usuario)
               nuevasCanciones.push({
-                id: `song-${Date.now()}-${i}`,
+                id: generarIdEstable(archivo.name),
                 nombreArchivo: archivo.name,
                 rutaOriginal: urlReproduccion,
                 titulo: limpiarNombreArchivo(archivo.name),
@@ -125,7 +131,7 @@ export const ScannerService = {
           });
         } else {
           cancionesDetectadas.push({
-            id: `song-native-${Date.now()}-${i}`,
+            id: generarIdEstable(item.name),
             nombreArchivo: item.name,
             rutaOriginal: uriConvertida,
             titulo: limpiarNombreArchivo(item.name),

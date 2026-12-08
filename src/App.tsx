@@ -61,7 +61,11 @@ const App: React.FC = () => (
               <IonIcon aria-hidden="true" icon={search} />
               <IonLabel>Buscar</IonLabel>
             </IonTabButton>
-            <IonTabButton tab="tab3" href="/tab3">
+            <IonTabButton
+              tab="tab3"
+              href="/tab3"
+              onClick={() => window.dispatchEvent(new Event('chihuahuafy:reset-playlists'))}
+            >
               <IonIcon aria-hidden="true" icon={albums} />
               <IonLabel>Playlists</IonLabel>
             </IonTabButton>

@@ -1,4 +1,4 @@
-/* Tema Oscuro Chihuahuafy */
+/* Tema Oscuro Chihuahuafy con acento #e53131 */
 :root {
   --ion-color-primary: #e53131;
   --ion-color-primary-rgb: 229, 49, 49;
@@ -18,4 +18,40 @@
   --ion-tab-bar-background: #090909;
   --ion-tab-bar-color: #8e8e8e;
   --ion-tab-bar-color-selected: #e53131;
+}
+
+/* Asegura texto blanco y legible en ActionSheets y Alertas sobre fondo oscuro */
+ion-action-sheet {
+  --background: #1f1f1f;
+  --button-background: #1f1f1f;
+  --button-background-selected: #2e2e2e;
+  --button-color: #ffffff;
+  --color: #ffffff;
+}
+
+ion-alert {
+  --background: #1f1f1f;
+  --color: #ffffff;
+}
+
+ion-alert .alert-title,
+ion-alert .alert-message,
+ion-alert .alert-input {
+  color: #ffffff !important;
+}
+
+ion-alert .alert-button {
+  color: #e53131 !important;
+}
+
+/* Forzar texto blanco legible en los botones del ActionSheet */
+ion-action-sheet .action-sheet-button,
+ion-action-sheet .action-sheet-button-inner,
+ion-action-sheet .action-sheet-title {
+  color: #ffffff !important;
+}
+
+ion-action-sheet .action-sheet-cancel {
+  color: #e53131 !important;
+  font-weight: 600;
 }
