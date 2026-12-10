@@ -10,6 +10,7 @@ export interface CancionLocal {
   fechaAgregada: string;    // Fecha en que se importó a la app
 }
 
+
 export interface PlaylistLocal {
   id: string;
   nombre: string;

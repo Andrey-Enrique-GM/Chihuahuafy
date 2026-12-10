@@ -14,6 +14,8 @@ interface ControlesListaProps {
   listaCanciones: CancionLocal[];
 }
 
+
+
 export const ControlesLista: React.FC<ControlesListaProps> = ({ listaCanciones }) => {
   const {
     estaReproduciendo,
@@ -23,6 +25,7 @@ export const ControlesLista: React.FC<ControlesListaProps> = ({ listaCanciones }
     alternarPlayPause,
     siguienteCancion,
   } = usePlayer();
+
 
   if (listaCanciones.length === 0) return null;
 
@@ -50,7 +53,7 @@ export const ControlesLista: React.FC<ControlesListaProps> = ({ listaCanciones }
             color: aleatorio ? '#e53131' : '#8e8e8e',
           }}
         />
-        {/* Puntito indicador rojo debajo cuando está activo, igual que Spotify */}
+        {/* Puntito indicador rojo debajo cuando está activo */}
         {aleatorio && (
           <span
             style={{
@@ -65,7 +68,8 @@ export const ControlesLista: React.FC<ControlesListaProps> = ({ listaCanciones }
         )}
       </button>
 
-      {/* Botón Atrás */}
+
+      {/* Botón Back */}
       <button
         onClick={anteriorCancion}
         style={{
@@ -80,7 +84,8 @@ export const ControlesLista: React.FC<ControlesListaProps> = ({ listaCanciones }
         <IonIcon icon={playSkipBack} style={{ fontSize: '22px', color: '#ffffff' }} />
       </button>
 
-      {/* Botón Play / Pause principal rojo */}
+
+      {/* Botón Play / Pause */}
       <button
         onClick={() => alternarPlayPause(listaCanciones)}
         style={{
@@ -106,7 +111,8 @@ export const ControlesLista: React.FC<ControlesListaProps> = ({ listaCanciones }
         />
       </button>
 
-      {/* Botón Siguiente */}
+
+      {/* Botón Next */}
       <button
         onClick={siguienteCancion}
         style={{

@@ -115,7 +115,7 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setCanciones(actualizadas);
     setCola((prev) => prev.map((c) => (c.id === id ? { ...c, ...cambios } : c)));
 
-    // Si la canción editada es la que está sonando ahora mismo, actualizamos el MiniPlayer
+    // Si la canción editada es la que está sonando ahora mismo, actualiza el MiniPlayer
     if (cancionActual && cancionActual.id === id) {
       setCancionActual({ ...cancionActual, ...cambios });
     }
@@ -195,7 +195,7 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const audio = audioRef.current;
     if (!audio) return;
 
-    // Si no hay ninguna canción cargada todavía, arranca con la lista actual
+    // Si no hay ninguna canción cargada todavía, inicia con la lista actual
     if (!cancionActual) {
       const lista = listaPorDefecto && listaPorDefecto.length > 0 ? listaPorDefecto : canciones;
       if (lista.length === 0) return;

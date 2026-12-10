@@ -6,13 +6,14 @@ import { StorageService } from './storage.service';
 const EXTENSIONES_AUDIO = ['.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac'];
 
 
+
 // Genera un ID único basado en el nombre del archivo
 function generarIdEstable(nombreArchivo: string): string {
   return `song-${btoa(encodeURIComponent(nombreArchivo)).replace(/[^a-zA-Z0-9]/g, '')}`;
 }
 
 
-// Función auxiliar para quitar la extensión (.mp3) y limpiar guiones bajos
+// Función auxiliar para quitar la extensión del archivo y limpiar guiones bajos
 function limpiarNombreArchivo(nombreArchivo: string): string {
   const sinExtension = nombreArchivo.replace(/\.[^/.]+$/, '');
   return sinExtension.replace(/_/g, ' ').trim();
@@ -27,10 +28,7 @@ function esArchivoAudio(nombreArchivo: string): boolean {
 
 
 export const ScannerService = {
-  /**
-   * Abre el selector de carpeta en navegador (PC) y procesa los archivos de audio
-   * sin modificarlos ni subirlos a ningún servidor.
-   */
+  // Abre el selector de carpeta en navegador (PC) y procesa los archivos de audio sin modificarlos ni subirlos a ningún servidor
   importarDesdeNavegador(): Promise<CancionLocal[]> {
     return new Promise((resolve, reject) => {
       const input = document.createElement('input');
@@ -150,7 +148,7 @@ export const ScannerService = {
   },
 
 
-  // Método unificado que detecta automáticamente si estás en celular o navegador
+  // Método unificado que detecta automáticamente si esta en celular o navegador
   async seleccionarEImportarCarpeta(rutaNativa: string = 'Music'): Promise<CancionLocal[]> {
     if (Capacitor.isNativePlatform()) {
       return await this.importarDesdeDispositivoNativo(rutaNativa);

@@ -16,6 +16,7 @@ import {
 import { musicalNotes, heart, heartOutline, searchOutline } from 'ionicons/icons';
 import { usePlayer } from '../context/PlayerContext';
 
+
 // Normaliza texto quitando acentos y pasando a minúsculas
 function normalizar(texto: string): string {
   return (texto || '')
@@ -24,6 +25,7 @@ function normalizar(texto: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
 }
+
 
 const Tab2: React.FC = () => {
   const {
@@ -37,6 +39,8 @@ const Tab2: React.FC = () => {
 
   const [textoBusqueda, setTextoBusqueda] = useState<string>('');
   const [artistaSeleccionado, setArtistaSeleccionado] = useState<string>('');
+
+
 
   // Extraer artistas únicos (ignorando "Artista desconocido")
   const artistasUnicos = useMemo(() => {
@@ -60,6 +64,8 @@ const Tab2: React.FC = () => {
       return coincideArtista && coincideTexto;
     });
   }, [canciones, textoBusqueda, artistaSeleccionado]);
+
+
 
   return (
     <IonPage>
@@ -87,6 +93,7 @@ const Tab2: React.FC = () => {
           />
         </IonToolbar>
       </IonHeader>
+
 
       <IonContent fullscreen>
         {/* Chips de filtro rápido por artista */}
@@ -214,5 +221,6 @@ const Tab2: React.FC = () => {
     </IonPage>
   );
 };
+
 
 export default Tab2;

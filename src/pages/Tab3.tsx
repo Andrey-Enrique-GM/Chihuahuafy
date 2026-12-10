@@ -27,6 +27,7 @@ import { usePlayer } from '../context/PlayerContext';
 import { PlaylistLocal } from '../models/audio.types';
 import { ControlesLista } from '../components/ControlesLista';
 
+
 const Tab3: React.FC = () => {
   const {
     canciones,
@@ -44,7 +45,7 @@ const Tab3: React.FC = () => {
   const [mostrarModalCrear, setMostrarModalCrear] = useState(false);
   const [nombreNuevaPlaylist, setNombreNuevaPlaylist] = useState('');
 
-  // Escucha cuando el usuario vuelve a tocar el botón inferior "Playlists" para regresar a la lista
+  // Detecta cuando se vuelve a dar clic al botón "Playlists" para regresar a la lista
   useEffect(() => {
     const regresarALista = () => setPlaylistAbiertaId(null);
     window.addEventListener('chihuahuafy:reset-playlists', regresarALista);
@@ -59,9 +60,11 @@ const Tab3: React.FC = () => {
     ? canciones.filter((c) => playlistSeleccionada.cancionesIds.includes(c.id))
     : [];
 
+
+
   return (
     <IonPage>
-      {/* Solo mostramos la barra superior cuando estás en la vista general de Playlists */}
+      {/* Solo muestra la barra superior cuando esta en la vista general de Playlists */}
       {!playlistSeleccionada && (
         <IonHeader className="ion-no-border">
           <IonToolbar>
@@ -143,7 +146,7 @@ const Tab3: React.FC = () => {
             ))}
           </IonList>
         ) : (
-          /* ================= VISTA 2: DENTRO DE LA PLAYLIST (Sin barra superior) ================= */
+          /* ================= VISTA 2: DENTRO DE LA PLAYLIST ================= */
           <div>
             <div
               style={{
@@ -358,5 +361,6 @@ const Tab3: React.FC = () => {
     </IonPage>
   );
 };
+
 
 export default Tab3;

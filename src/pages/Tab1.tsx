@@ -378,13 +378,12 @@ const Tab1: React.FC = () => {
               </label>
             </div>
 
-
             <IonItem style={{ '--background': '#1e1e1e', borderRadius: '8px', marginBottom: '12px' } as React.CSSProperties}>
               <IonLabel position="stacked" style={{ color: '#b3b3b3' }}>Título de la canción</IonLabel>
               <IonInput
                 value={tituloInput}
                 onIonInput={(e) => setTituloInput(e.detail.value || '')}
-                placeholder="Ej. Mi canción favorita"
+                placeholder="Ej. Canción de Chihuahua"
               />
             </IonItem>
 
@@ -414,7 +413,6 @@ const Tab1: React.FC = () => {
                 placeholder="https://..."
               />
             </IonItem>
-
 
             <IonButton
               expand="block"

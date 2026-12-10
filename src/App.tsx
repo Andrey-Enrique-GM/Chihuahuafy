@@ -38,6 +38,7 @@ import './theme/variables.css';
 
 setupIonicReact();
 
+
 const App: React.FC = () => (
   <IonApp>
     <PlayerProvider>
@@ -78,5 +79,6 @@ const App: React.FC = () => (
     </PlayerProvider>
   </IonApp>
 );
+
 
 export default App;

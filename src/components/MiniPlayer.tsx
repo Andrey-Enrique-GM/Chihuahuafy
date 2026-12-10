@@ -11,12 +11,15 @@ import {
 } from 'ionicons/icons';
 import { usePlayer } from '../context/PlayerContext';
 
+
+
 function formatearTiempo(segundos: number): string {
   if (!segundos || isNaN(segundos)) return '0:00';
   const min = Math.floor(segundos / 60);
   const seg = Math.floor(segundos % 60);
   return `${min}:${seg < 10 ? '0' : ''}${seg}`;
 }
+
 
 export const MiniPlayer: React.FC = () => {
   const {
@@ -32,7 +35,7 @@ export const MiniPlayer: React.FC = () => {
     esFavorita,
   } = usePlayer();
 
-  // Si aún no se ha elegido ninguna canción, no mostramos la barra
+  // Si aún no se ha elegido ninguna canción, no muestra la barra
   if (!cancionActual) return null;
 
   const favorita = esFavorita(cancionActual.id);
@@ -41,7 +44,7 @@ export const MiniPlayer: React.FC = () => {
     <div
       style={{
         position: 'fixed',
-        bottom: '56px', // Justo encima de la barra de pestañas de Ionic
+        bottom: '56px',
         left: 0,
         right: 0,
         backgroundColor: '#1f1f1f',
@@ -105,6 +108,7 @@ export const MiniPlayer: React.FC = () => {
           </div>
         </div>
 
+
         {/* Controles */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <IonIcon
@@ -124,7 +128,7 @@ export const MiniPlayer: React.FC = () => {
           />
 
           <button
-            onClick={alternarPlayPause}
+            onClick={() => alternarPlayPause()}
             style={{
               width: '36px',
               height: '36px',
@@ -150,6 +154,7 @@ export const MiniPlayer: React.FC = () => {
           />
         </div>
       </div>
+
 
       {/* Barra de progreso */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>

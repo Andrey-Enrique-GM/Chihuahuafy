@@ -48,7 +48,7 @@ export const StorageService = {
       return JSON.parse(value);
     }
 
-    // Si es la primera vez que abre la app, crea el album "Tus Me Gusta" por defecto
+    // Crea el album "Tus Me Gusta" por defecto para nuevos usuarios
     const playlistInicial: PlaylistLocal[] = [
       {
         id: 'playlist-favoritos',
